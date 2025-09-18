@@ -12,7 +12,7 @@ test.describe('Google API Integration Tests', () => {
     if (await scripts.count() > 0) {
       const src = await scripts.first().getAttribute('src');
       expect(src).toContain('key=');
-      expect(src).toContain('AIzaSyAle6aCiAU0V9Ft6P0kbY01jHVNY3luXUA');
+      expect(src).toContain(process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || 'test_api_key');
     }
   });
 

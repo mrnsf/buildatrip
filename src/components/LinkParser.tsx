@@ -4,7 +4,7 @@ import { Link2, X, Loader2, CheckCircle, AlertCircle, Sparkles } from 'lucide-re
 import { AITravelService } from '../services/ai-service';
 
 // Hardcoded DeepSeek API key as requested
-const DEEPSEEK_API_KEY = 'sk-536bcd31a91e4b0b81790dd86314f542';
+const DEEPSEEK_API_KEY = process.env.NEXT_PUBLIC_DEEPSEEK_API_KEY || '';
 
 interface LinkParserProps {
   onTripCreated: (trip: TripData) => void;

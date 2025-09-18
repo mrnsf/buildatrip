@@ -11,7 +11,7 @@ import { AnimatedText, SplitText } from '../components/AnimatedText';
 import Link from 'next/link';
 
 // Hardcoded DeepSeek API key as requested
-const DEEPSEEK_API_KEY = 'sk-536bcd31a91e4b0b81790dd86314f542';
+const DEEPSEEK_API_KEY = process.env.NEXT_PUBLIC_DEEPSEEK_API_KEY || '';
 
 interface HomePageProps {
   className?: string;

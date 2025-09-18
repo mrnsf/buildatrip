@@ -9,7 +9,7 @@ test.describe('Routing Integration Tests', () => {
   test('should validate Google Maps geocoding with real coordinates', async ({ page }) => {
     // Test real geocoding API functionality
     const response = await page.evaluate(async () => {
-      const GOOGLE_MAPS_API_KEY = 'AIzaSyAle6aCiAU0V9Ft6P0kbY01jHVNY3luXUA';
+      const GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY || 'test_api_key';
       try {
         const res = await fetch(
           `https://maps.googleapis.com/maps/api/geocode/json?address=Tokyo Station,Japan&key=${GOOGLE_MAPS_API_KEY}`
@@ -41,7 +41,7 @@ test.describe('Routing Integration Tests', () => {
 
   test('should test reverse geocoding with real coordinates', async ({ page }) => {
     const response = await page.evaluate(async () => {
-      const GOOGLE_MAPS_API_KEY = 'AIzaSyAle6aCiAU0V9Ft6P0kbY01jHVNY3luXUA';
+      const GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY || 'test_api_key';
       try {
         const res = await fetch(
           `https://maps.googleapis.com/maps/api/geocode/json?latlng=35.6812,139.7671&key=${GOOGLE_MAPS_API_KEY}`
@@ -72,7 +72,7 @@ test.describe('Routing Integration Tests', () => {
   test('should validate distance calculation between real locations', async ({ page }) => {
     // Test distance calculation between Tokyo Station and Shibuya
     const response = await page.evaluate(async () => {
-      const GOOGLE_MAPS_API_KEY = 'AIzaSyAle6aCiAU0V9Ft6P0kbY01jHVNY3luXUA';
+      const GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY || 'test_api_key';
       try {
         const res = await fetch(
           `https://maps.googleapis.com/maps/api/distancematrix/json?origins=Tokyo Station,Japan&destinations=Shibuya,Tokyo,Japan&key=${GOOGLE_MAPS_API_KEY}`
@@ -114,7 +114,7 @@ test.describe('Routing Integration Tests', () => {
     ];
 
     const response = await page.evaluate(async (locs) => {
-      const GOOGLE_MAPS_API_KEY = 'AIzaSyAle6aCiAU0V9Ft6P0kbY01jHVNY3luXUA';
+      const GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY || 'test_api_key';
       const results = [];
       
       for (let i = 0; i < locs.length - 1; i++) {
@@ -158,7 +158,7 @@ test.describe('Routing Integration Tests', () => {
 
   test('should validate international routing (Seoul to Tokyo)', async ({ page }) => {
     const response = await page.evaluate(async () => {
-      const GOOGLE_MAPS_API_KEY = 'AIzaSyAle6aCiAU0V9Ft6P0kbY01jHVNY3luXUA';
+      const GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY || 'test_api_key';
       try {
         const res = await fetch(
           `https://maps.googleapis.com/maps/api/distancematrix/json?origins=Seoul,South Korea&destinations=Tokyo,Japan&key=${GOOGLE_MAPS_API_KEY}`
@@ -189,7 +189,7 @@ test.describe('Routing Integration Tests', () => {
 
   test('should test Places API for real POI data', async ({ page }) => {
     const response = await page.evaluate(async () => {
-      const GOOGLE_MAPS_API_KEY = 'AIzaSyAle6aCiAU0V9Ft6P0kbY01jHVNY3luXUA';
+      const GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY || 'test_api_key';
       try {
         const res = await fetch(
           `https://maps.googleapis.com/maps/api/place/textsearch/json?query=restaurants near Tokyo Station&key=${GOOGLE_MAPS_API_KEY}`
@@ -227,7 +227,7 @@ test.describe('Routing Integration Tests', () => {
   test('should validate transit routing data', async ({ page }) => {
     // Test transit directions (if available)
     const response = await page.evaluate(async () => {
-      const GOOGLE_MAPS_API_KEY = 'AIzaSyAle6aCiAU0V9Ft6P0kbY01jHVNY3luXUA';
+      const GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY || 'test_api_key';
       try {
         const res = await fetch(
           `https://maps.googleapis.com/maps/api/directions/json?origin=Tokyo Station&destination=Shibuya Station&mode=transit&key=${GOOGLE_MAPS_API_KEY}`

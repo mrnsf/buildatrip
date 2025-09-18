@@ -5,8 +5,8 @@ import { useEffect } from 'react';
 import '../styles/globals.css';
 
 // Hardcoded API keys as requested
-const DEEPSEEK_API_KEY = 'sk-536bcd31a91e4b0b81790dd86314f542';
-const GOOGLE_MAPS_API_KEY = 'AIzaSyAle6aCiAU0V9Ft6P0kbY01jHVNY3luXUA';
+const DEEPSEEK_API_KEY = process.env.NEXT_PUBLIC_DEEPSEEK_API_KEY || '';
+const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '';
 
 export default function App({ Component, pageProps }: AppProps & { pageProps: any }) {
   // Set up global API key access
