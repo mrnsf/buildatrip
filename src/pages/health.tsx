@@ -39,11 +39,7 @@ const HealthPage: React.FC = () => {
       status: 'checking',
       message: 'Initializing...'
     },
-    {
-      name: 'OpenTripMap API',
-      status: 'checking',
-      message: 'Initializing...'
-    },
+
     {
       name: 'Application Health',
       status: 'checking',
@@ -152,39 +148,7 @@ const HealthPage: React.FC = () => {
     }
   };
 
-  const checkOpenTripMapAPI = async () => {
-    const startTime = Date.now();
-    try {
-      // Test OpenTripMap API (no key required for basic requests)
-      const response = await fetch(
-        'https://api.opentripmap.com/0.1/en/places/radius?radius=1000&lon=139.6917&lat=35.6895&kinds=interesting_places&limit=1'
-      );
-      
-      const responseTime = Date.now() - startTime;
-      
-      if (response.ok) {
-        const data = await response.json();
-        updateHealthCheck('OpenTripMap API', {
-          status: 'healthy',
-          message: 'API is responding correctly',
-          responseTime
-        });
-      } else {
-        updateHealthCheck('OpenTripMap API', {
-          status: 'unhealthy',
-          message: `HTTP ${response.status}: ${response.statusText}`,
-          responseTime
-        });
-      }
-    } catch (error) {
-      const responseTime = Date.now() - startTime;
-      updateHealthCheck('OpenTripMap API', {
-        status: 'unhealthy',
-        message: `Network Error: ${error instanceof Error ? error.message : 'Unknown error'}`,
-        responseTime
-      });
-    }
-  };
+
 
   const checkApplicationHealth = async () => {
     const startTime = Date.now();
@@ -301,7 +265,7 @@ const HealthPage: React.FC = () => {
       checkGoogleMapsAPI(),
       checkWeatherAPI(),
       checkAirQualityAPI(),
-      checkOpenTripMapAPI(),
+
       checkApplicationHealth()
     ]);
     
@@ -443,11 +407,7 @@ const HealthPage: React.FC = () => {
               <p className="text-gray-600">API Key: {GOOGLE_MAPS_API_KEY.substring(0, 10)}...</p>
               <p className="text-gray-600">Service: Geocoding API</p>
             </div>
-            <div>
-              <h4 className="font-medium text-gray-700 mb-2">OpenTripMap</h4>
-              <p className="text-gray-600">API Key: Not required for basic requests</p>
-              <p className="text-gray-600">Endpoint: https://api.opentripmap.com/0.1</p>
-            </div>
+
             <div>
               <h4 className="font-medium text-gray-700 mb-2">Application</h4>
               <p className="text-gray-600">Environment: {process.env.NODE_ENV || 'development'}</p>

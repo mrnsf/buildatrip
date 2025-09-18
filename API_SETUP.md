@@ -20,12 +20,7 @@ This application integrates with several external APIs to provide comprehensive 
   - `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`
   - `GOOGLE_MAPS_API_KEY`
 
-### 3. OpenTripMap API
-- **Purpose**: Points of Interest (POI) data
-- **Get API Key**: https://opentripmap.io/
-- **Environment Variables**:
-  - `NEXT_PUBLIC_OPENTRIPMAP_API_KEY`
-  - `OPENTRIPMAP_API_KEY`
+
 
 ### 4. DeepSeek AI API
 - **Purpose**: AI-powered travel recommendations
@@ -46,8 +41,6 @@ This application integrates with several external APIs to provide comprehensive 
    # Replace 'your_openweather_api_key_here' with your actual OpenWeatherMap API key
    NEXT_PUBLIC_OPENWEATHER_API_KEY=your_actual_api_key
    
-   # Replace 'your_opentripmap_api_key_here' with your actual OpenTripMap API key
-   NEXT_PUBLIC_OPENTRIPMAP_API_KEY=your_actual_api_key
    
    # And so on for other services...
    ```
@@ -70,7 +63,7 @@ This application integrates with several external APIs to provide comprehensive 
 - ❌ **Weather API Tests**: Requires valid OpenWeatherMap API key
 - ❌ **Air Quality Tests**: Requires valid OpenWeatherMap API key
 - ❌ **Places API Tests**: Requires valid Google Maps API key
-- ❌ **OpenTripMap Tests**: Requires valid OpenTripMap API key
+
 - ❌ **Routing Tests**: Requires valid Google Maps API key
 - ✅ **AI Integration Tests**: Uses existing DeepSeek API key
 
@@ -80,7 +73,7 @@ Most APIs offer free tiers suitable for development and testing:
 
 - **OpenWeatherMap**: 1,000 calls/day free
 - **Google Maps**: $200 monthly credit (covers ~40,000 requests)
-- **OpenTripMap**: 1,000 requests/day free
+
 - **DeepSeek**: Competitive pricing for AI requests
 
 ## Troubleshooting

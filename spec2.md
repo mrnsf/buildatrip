@@ -53,7 +53,7 @@ Turn messy travel links (Google Flights, Airbnb, Expedia, Booking, train/bus tic
 6. **Trip Map**: Mapbox/Leaflet map with flights/trains routes, stays/POIs.
 7. **Timeline**: day view and trip overview.
 8. **Transit Proximity**: compute for Seoul, Tokyo, Osaka (initial GTFS cities).
-9. **Things To Do**: activity feeds from OpenTripMap/Wikidata; quick‑add to itinerary.
+9. **Things To Do**: activity feeds from local data sources; quick‑add to itinerary.
 10. **Exports**: Share link + PDF day pack.
 
 ---
@@ -64,7 +64,7 @@ Turn messy travel links (Google Flights, Airbnb, Expedia, Booking, train/bus tic
 * **Backend**: Supabase (Postgres + RLS), Node/TypeScript parsers.
 * **Parsing Worker**: Dockerized service for extractors and ML fallback.
 * **Local Dev**: All services run locally with Docker Compose (Supabase self‑hosted + parser + app shell).
-* **Open Source Only**: no closed SaaS dependencies; rely on open APIs, GTFS, OpenTripMap, etc.
+* **Open Source Only**: no closed SaaS dependencies; rely on open APIs, GTFS, etc.
 
 ---
 
@@ -126,12 +126,7 @@ Turn messy travel links (Google Flights, Airbnb, Expedia, Booking, train/bus tic
 
 ## 12) Data Sources & Free APIs (KR/JP/US) — Implementation Notes
 
-### A) OpenTripMap (POIs / Things to do)
 
-* Endpoints we’ll use: `/{lang}/places/autosuggest`, `/{lang}/places/radius`, `/{lang}/places/bbox`, and detail via `/{lang}/places/xid/{xid}`.
-* Behavior: language fallback to English when localized fields are missing.
-* App plan: per‑trip `things_to_do_provider = 'opentripmap'`; rate‑limit guard; cache POI results by bbox+filters.
-* UI: autosuggest input + map chips for Kinds (museums, viewpoints, architecture, etc.); drag to timeline.
 
 ### B) Transit — KR/JP focus
 
@@ -158,7 +153,7 @@ Turn messy travel links (Google Flights, Airbnb, Expedia, Booking, train/bus tic
 
 ## 14) Minimal Key Checklist (MVP)
 
-* OpenTripMap API key.
+
 * KR/JP transit: per‑operator feeds (catalogued via Transitland / Mobility Database); keys only where required.
 * Optional: MapTiler restricted token (if not using self‑hosted tiles yet).
 * Local‑only OSS services (MapLibre, Nominatim/Pelias, OSRM/Valhalla) need **no third‑party keys**.
@@ -166,6 +161,6 @@ Turn messy travel links (Google Flights, Airbnb, Expedia, Booking, train/bus tic
 ## 15) Acceptance Criteria add‑ons
 
 * Paste link with typo domain (e.g., experdia): UX shows correction suggestion and health status before save.
-* OpenTripMap autosuggest returns localized names where available; fallback to English.
+
 * Per‑trip map style persists and reflects on map & PDF export.
 * Transit proximity displays a **data provenance** tooltip (exact/estimated + last computed date).
